@@ -736,9 +736,11 @@
       <option value="Kyber Green">Has Green</option>
       <option value="Kyber Blue">Has Blue</option>
       <option value="Kyber Purple">Has Purple</option>
+      <option value="Kyber Yellow">Has Yellow</option>
       <option value="missing-green">Missing Green</option>
       <option value="missing-blue">Missing Blue</option>
       <option value="missing-purple">Missing Purple</option>
+      <option value="missing-yellow">Missing Yellow</option>
       <option value="missing-any">Missing any color</option>
     </select>
     <select id="savePick" title="Switch profile" onchange="switchSave(this.value)"></select>
@@ -767,7 +769,7 @@
 <script>
 const VARIANTS = ["Basic","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"];
 const UPGRADE_VARIANTS = VARIANTS.filter(v => v!=="Basic");
-const KYBER_COLORS = ["Kyber Green","Kyber Blue","Kyber Purple"];
+const KYBER_COLORS = ["Kyber Green","Kyber Blue","Kyber Purple","Kyber Yellow"];
 const SCOURGE = "Scourge"; // special variant; tracked separately, counts as any tier for rebirths
 let DROIDS = [
   ["Mouse","Worker","Common"],["Pit","Worker","Common"],["Gonk","Worker","Common"],
@@ -2588,7 +2590,7 @@ function setRbSetting(field, value){
 }
 
 function hash(s){ let h=0; for(let i=0;i<s.length;i++) h=s.charCodeAt(i)+((h<<5)-h); return Math.abs(h); }
-const SHORT = {Basic:"DEF",Gold:"GLD",Diamond:"DIA",Rainbow:"RBW",Beskar:"BSK",Galactic:"GLC",Stellar:"STL",Kyber:"KYB","Kyber Green":"GRN","Kyber Blue":"BLU","Kyber Purple":"PRP",Scourge:"SCG"};
+const SHORT = {Basic:"DEF",Gold:"GLD",Diamond:"DIA",Rainbow:"RBW",Beskar:"BSK",Galactic:"GLC",Stellar:"STL",Kyber:"KYB","Kyber Green":"GRN","Kyber Blue":"BLU","Kyber Purple":"PRP","Kyber Yellow":"YEL",Scourge:"SCG"};
 const VNAME = {Basic:"Default",Gold:"Gold",Diamond:"Diamond",Rainbow:"Rainbow",Beskar:"Beskar",Galactic:"Galactic",Stellar:"Stellar",Kyber:"Kyber","Kyber Green":"Green","Kyber Blue":"Blue","Kyber Purple":"Purple"};
 function vName(v){ return VNAME[v] || v; }
 function vTheme(v){
@@ -2674,13 +2676,16 @@ function showCard(name, typ, extra){
     const hasG = has(name,"Kyber Green") || fuseHas(name,"Kyber Green");
     const hasB = has(name,"Kyber Blue") || fuseHas(name,"Kyber Blue");
     const hasP = has(name,"Kyber Purple") || fuseHas(name,"Kyber Purple");
+    const hasY = has(name,"Kyber Yellow") || fuseHas(name,"Kyber Yellow");
     if (cf==="Kyber Green" && !hasG) return false;
     if (cf==="Kyber Blue" && !hasB) return false;
     if (cf==="Kyber Purple" && !hasP) return false;
+    if (cf==="Kyber Yellow" && !hasY) return false;
     if (cf==="missing-green" && hasG) return false;
     if (cf==="missing-blue" && hasB) return false;
     if (cf==="missing-purple" && hasP) return false;
-    if (cf==="missing-any" && hasG && hasB && hasP) return false;
+    if (cf==="missing-yellow" && hasY) return false;
+    if (cf==="missing-any" && hasG && hasB && hasP && hasY) return false;
   }
   return true;
 }
@@ -3117,6 +3122,7 @@ function render(){
         <button onclick="bulkVariant('Kyber Green')">Check all Green Kyber</button>
         <button onclick="bulkVariant('Kyber Blue')">Check all Blue Kyber</button>
         <button onclick="bulkVariant('Kyber Purple')">Check all Purple Kyber</button>
+        <button onclick="bulkVariant('Kyber Yellow')">Check all Yellow Kyber</button>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px">
         <span>Fusion only:</span>
@@ -3580,58 +3586,68 @@ function nextEvery(stepMin){
 }
 let FOAD_HISTORY = [
   {
+    "name": "Life Day Event (2nd weekend)",
+    "when": "Nov 28\u201329, 2026",
+    "windows": "Sat Nov 28 4:00 PM ET \u2013 Sun Nov 29 4:00 PM ET \u00b7 FOAD Nov 19 + v1.41.0 Nov 26 \u00b7 Same rewards/boosts as first weekend \u00b7 Event Pass carries over \u00b7 Thermal Imploders disabled \u00b7 Life Orbs / Tree of Life / Lighting Ceremony"
+  },
+  {
+    "name": "Mega Crate Mini (Thu Nov 26)",
+    "when": "Nov 26, 2026",
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 30 schedule \u00b7 After GONK-O-WEEN \u00b7 Kyber BPs, Stellar replaced Galactic \u00b7 Confirmed by FOAD v1.41.0 post Nov 26"
+  },
+  {
     "name": "BB-8 Weekend",
-    "when": "May 9–10, 2026",
+    "when": "May 9\u201310, 2026",
     "windows": "First iconic weekend"
   },
   {
     "name": "Mister Bones",
-    "when": "May 16–17, 2026",
+    "when": "May 16\u201317, 2026",
     "windows": "24h world window"
   },
   {
     "name": "Mandalorian / IG-11 Marshal",
-    "when": "May 23–24, 2026",
-    "windows": "Sat 10AM–4PM ET · Sun 4PM–10PM ET"
+    "when": "May 23\u201324, 2026",
+    "windows": "Sat 10AM\u20134PM ET \u00b7 Sun 4PM\u201310PM ET"
   },
   {
     "name": "Beskar Event",
-    "when": "May 30–31, 2026",
-    "windows": "Rerun Jun 3–4"
+    "when": "May 30\u201331, 2026",
+    "windows": "Rerun Jun 3\u20134"
   },
   {
     "name": "DJ R-3X",
-    "when": "Jun 13–14, 2026",
-    "windows": "Rerun Jun 20–21"
+    "when": "Jun 13\u201314, 2026",
+    "windows": "Rerun Jun 20\u201321"
   },
   {
     "name": "R2-D2",
-    "when": "Jun 27–28, 2026",
-    "windows": "Rerun Jul 4–5"
+    "when": "Jun 27\u201328, 2026",
+    "windows": "Rerun Jul 4\u20135"
   },
   {
     "name": "C-3PO",
-    "when": "Jul 11–12, 2026",
-    "windows": "Rerun Jul 18–19"
+    "when": "Jul 11\u201312, 2026",
+    "windows": "Rerun Jul 18\u201319"
   },
   {
     "name": "Galactic Event",
-    "when": "Jul 25–26, 2026",
+    "when": "Jul 25\u201326, 2026",
     "windows": "24h Galactic weekend"
   },
   {
     "name": "Chopper",
-    "when": "Aug 1–2, 2026",
-    "windows": "Rerun Aug 8–9"
+    "when": "Aug 1\u20132, 2026",
+    "windows": "Rerun Aug 8\u20139"
   },
   {
     "name": "Stellar Event",
-    "when": "Aug 15–16, 2026",
+    "when": "Aug 15\u201316, 2026",
     "windows": "New Stellar variant"
   },
   {
     "name": "Droid Fusion weekend",
-    "when": "Aug 22–24, 2026",
+    "when": "Aug 22\u201324, 2026",
     "windows": "Fusion lab live"
   },
   {
@@ -3642,192 +3658,145 @@ let FOAD_HISTORY = [
   {
     "name": "Mega Crate Mini (Thu Sep 3)",
     "when": "Sep 3, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD updated schedule"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD updated schedule"
   },
   {
     "name": "D-O Event rerun",
-    "when": "Sep 5–6, 2026",
-    "windows": "24h from Sat 4PM ET · FOAD Sep 2"
+    "when": "Sep 5\u20136, 2026",
+    "windows": "24h from Sat 4PM ET \u00b7 FOAD Sep 2"
   },
   {
     "name": "Mega Crate Mini (Thu Sep 10)",
     "when": "Sep 10, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 3 schedule"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 3 schedule"
   },
   {
     "name": "Protocol Droid Event",
-    "when": "Sep 12–14, 2026",
-    "windows": "Sat 4PM ET–Mon 3AM ET · +11h FOAD extension (timer bug) · World Mission revamp · Protocol Droids"
+    "when": "Sep 12\u201314, 2026",
+    "windows": "Sat 4PM ET\u2013Mon 3AM ET \u00b7 +11h FOAD extension (timer bug) \u00b7 World Mission revamp \u00b7 Protocol Droids"
   },
   {
     "name": "Mega Crate Mini (Thu Sep 17)",
     "when": "Sep 17, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 3 schedule"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 3 schedule"
   },
   {
     "name": "Protocol / World Mission Event rerun",
-    "when": "Sep 19–20, 2026",
-    "windows": "24h from Sat 4PM ET · v1.30.2 · Variant Weekend moved to Sep 26"
+    "when": "Sep 19\u201320, 2026",
+    "windows": "24h from Sat 4PM ET \u00b7 v1.30.2 \u00b7 Variant Weekend moved to Sep 26"
   },
   {
     "name": "Mega Crate Mini (Thu Sep 24)",
     "when": "Sep 24, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 3 schedule"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 3 schedule"
   },
   {
     "name": "Kyber Droids",
-    "when": "Sep 26–27, 2026",
-    "windows": "Sat 4PM ET – Sun 4PM ET · 24h · v1.32.0 · Kyber variant + boosts"
+    "when": "Sep 26\u201327, 2026",
+    "windows": "Sat 4PM ET \u2013 Sun 4PM ET \u00b7 24h \u00b7 v1.32.0 \u00b7 Kyber variant + boosts"
   },
   {
     "name": "Mega Crate Mini (Thu Oct 1)",
     "when": "Oct 1, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 30 · Kyber BPs, Stellar replaced Galactic"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 30 \u00b7 Kyber BPs, Stellar replaced Galactic"
   },
   {
     "name": "Pumpkin Smash (GONK-O-WEEN weekend 1)",
-    "when": "Oct 3–4, 2026",
-    "windows": "Sat 4:00 PM ET – Sun 4:00 PM ET · Chopper + costume · Phill: surges +1/+2/+3, costume at 75 · Treats continue through the month"
+    "when": "Oct 3\u20134, 2026",
+    "windows": "Sat 4:00 PM ET \u2013 Sun 4:00 PM ET \u00b7 Chopper + costume \u00b7 Phill: surges +1/+2/+3, costume at 75 \u00b7 Treats continue through the month"
   },
   {
     "name": "Mega Crate Mini (Thu Oct 8)",
     "when": "Oct 8, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 30 schedule · Phill Oct 7: extra candy"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 30 schedule \u00b7 Phill Oct 7: extra candy"
   },
   {
     "name": "Iconic Gonk Event (WG-22, GONK-O-WEEN weekend 2)",
-    "when": "Oct 10–11, 2026",
-    "windows": "Sat 4:00 PM ET – Sun 4:00 PM ET · FOAD v1.34.0 · WG-22 (2× Flawless) + new Gonks · Phill Oct 10–11"
+    "when": "Oct 10\u201311, 2026",
+    "windows": "Sat 4:00 PM ET \u2013 Sun 4:00 PM ET \u00b7 FOAD v1.34.0 \u00b7 WG-22 (2\u00d7 Flawless) + new Gonks \u00b7 Phill Oct 10\u201311"
   },
   {
     "name": "Mega Crate Mini (Thu Oct 15)",
     "when": "Oct 15, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 30 schedule · FOAD Oct 16 confirmed both windows ran (bug fixed before evening) · Phill: extra candy"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 30 schedule \u00b7 FOAD Oct 16 confirmed both windows ran (bug fixed before evening) \u00b7 Phill: extra candy"
   },
   {
     "name": "Iconic Gonk / Gonk Army Rerun (Sat, GONK-O-WEEN weekend 3)",
     "when": "Oct 17, 2026",
-    "windows": "Sat 10:00 AM ET – 10:00 PM ET · FOAD Oct 12 EVENT TIME CHANGE + v1.35.0 · WG-22 (2× Flawless) + Treats/Crafting Boost/Nova · 2× Credits/Pickaxe/Crafting Speed · FOAD Oct 18 teaser for next weekend"
+    "windows": "Sat 10:00 AM ET \u2013 10:00 PM ET \u00b7 FOAD Oct 12 EVENT TIME CHANGE + v1.35.0 \u00b7 WG-22 (2\u00d7 Flawless) + Treats/Crafting Boost/Nova \u00b7 2\u00d7 Credits/Pickaxe/Crafting Speed \u00b7 FOAD Oct 18 teaser for next weekend"
   },
   {
     "name": "Iconic Gonk / Gonk Army Rerun (Sun, GONK-O-WEEN weekend 3)",
     "when": "Oct 18, 2026",
-    "windows": "Sun 10:00 AM ET – 10:00 PM ET · FOAD Oct 12 EVENT TIME CHANGE + v1.35.0 + Oct 18 last-chance · Same rewards/boosts as Sat · FOAD Oct 18 + Phill Oct 18–19 + FOAD Oct 21: Dawn of the Scourge teaser for Sat 10/24 (still no named units/exact times)"
+    "windows": "Sun 10:00 AM ET \u2013 10:00 PM ET \u00b7 FOAD Oct 12 EVENT TIME CHANGE + v1.35.0 + Oct 18 last-chance \u00b7 Same rewards/boosts as Sat \u00b7 FOAD Oct 18 + Phill Oct 18\u201319 + FOAD Oct 21: Dawn of the Scourge teaser for Sat 10/24 (still no named units/exact times)"
   },
   {
     "name": "Mega Crate Mini (Thu Oct 22)",
     "when": "Oct 22, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 30 schedule · Phill: extra candy during GONK-O-WEEN"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 30 schedule \u00b7 Phill: extra candy during GONK-O-WEEN"
   },
   {
     "name": "Dawn of the Scourge / Scourge Event (GONK-O-WEEN weekend 4)",
-    "when": "Oct 24–25, 2026",
-    "windows": "Sat 4:00 PM ET – Sun 4:00 PM ET · FOAD Oct 23 post + v1.36.0 · 24h event · Scourge variant + Scourgedex (90 = Scourge Prime paint) + Hive Mind · 2× Credits/Pickaxe/Crafting Speed · v1.36.1 hotfix · After Nov 1 Scourge every Friday · Phill Oct 25: epic finale teaser for next weekend"
+    "when": "Oct 24\u201325, 2026",
+    "windows": "Sat 4:00 PM ET \u2013 Sun 4:00 PM ET \u00b7 FOAD Oct 23 post + v1.36.0 \u00b7 24h event \u00b7 Scourge variant + Scourgedex (90 = Scourge Prime paint) + Hive Mind \u00b7 2\u00d7 Credits/Pickaxe/Crafting Speed \u00b7 v1.36.1 hotfix \u00b7 After Nov 1 Scourge every Friday \u00b7 Phill Oct 25: epic finale teaser for next weekend"
   },
   {
     "name": "Mega Crate Mini (Thu Oct 29)",
     "when": "Oct 29, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 30 schedule · Phill: extra candy during GONK-O-WEEN"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 30 schedule \u00b7 Phill: extra candy during GONK-O-WEEN"
   },
   {
     "name": "Scourge Boss Fight (GONK-O-WEEN finale)",
-    "when": "Oct 31–Nov 1, 2026",
-    "windows": "Sat Oct 31 10:00 AM ET – Sun Nov 1 4:00 PM ET · FOAD Oct 29 EVENT EXTENDED (earlier start for Fortnite update) + Oct 30 Scourge Prime post + v1.37.0 · Defeat Scourge Prime to claim as Iconic (Protocol station sectional Hive Mind Boost) · 2× Flawless/Credits/Upgrade Chips · No Scourgedex during fight · FOAD Nov 1: The End of Gonk-O-Ween"
+    "when": "Oct 31\u2013Nov 1, 2026",
+    "windows": "Sat Oct 31 10:00 AM ET \u2013 Sun Nov 1 4:00 PM ET \u00b7 FOAD Oct 29 EVENT EXTENDED (earlier start for Fortnite update) + Oct 30 Scourge Prime post + v1.37.0 \u00b7 Defeat Scourge Prime to claim as Iconic (Protocol station sectional Hive Mind Boost) \u00b7 2\u00d7 Flawless/Credits/Upgrade Chips \u00b7 No Scourgedex during fight \u00b7 FOAD Nov 1: The End of Gonk-O-Ween"
   },
   {
     "name": "GONK-O-WEEN (month-long)",
-    "when": "Oct 3–Nov 1, 2026",
-    "windows": "Oct 3 4:00 PM ET – Nov 1 4:00 PM ET · FOAD Oct 3 · 4 weekend events (Pumpkin Smash, Iconic Gonk/WG-22, Gonk Army rerun, Dawn of the Scourge, Scourge Boss Fight) · Treats via trick-or-treat + weekends · Shop remains until Nov 7 4PM ET · FOAD Nov 1 end post"
+    "when": "Oct 3\u2013Nov 1, 2026",
+    "windows": "Oct 3 4:00 PM ET \u2013 Nov 1 4:00 PM ET \u00b7 FOAD Oct 3 \u00b7 4 weekend events (Pumpkin Smash, Iconic Gonk/WG-22, Gonk Army rerun, Dawn of the Scourge, Scourge Boss Fight) \u00b7 Treats via trick-or-treat + weekends \u00b7 Shop remains until Nov 7 4PM ET \u00b7 FOAD Nov 1 end post"
   },
   {
     "name": "Scourge Event (variant window)",
-    "when": "Oct 24–Nov 1, 2026",
-    "windows": "Sat Oct 24 4PM ET – Sun Nov 1 4PM ET · Hive Mind · Scourgedex · After Nov 1 returns every Friday at Droidsmith Outpost · v1.37.0 flawless chance on Scourge builds"
+    "when": "Oct 24\u2013Nov 1, 2026",
+    "windows": "Sat Oct 24 4PM ET \u2013 Sun Nov 1 4PM ET \u00b7 Hive Mind \u00b7 Scourgedex \u00b7 After Nov 1 returns every Friday at Droidsmith Outpost \u00b7 v1.37.0 flawless chance on Scourge builds"
   },
   {
     "name": "Mega Crate Mini (Thu Nov 5)",
     "when": "Nov 5, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 30 schedule · After GONK-O-WEEN · Kyber BPs, Stellar replaced Galactic"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 30 schedule \u00b7 After GONK-O-WEEN \u00b7 Kyber BPs, Stellar replaced Galactic"
   },
   {
     "name": "Gonk-O-Ween Treat Shop",
-    "when": "Oct 3–Nov 7, 2026",
-    "windows": "Open through Nov 7 4:00 PM ET (start of Boosted Weekend) · FOAD Oct 30 v1.37.0 + Scourge Prime post · Remaining Treats converted to Nova · Costumes, paints, hats, VFX, Scourge crates available until close"
+    "when": "Oct 3\u2013Nov 7, 2026",
+    "windows": "Open through Nov 7 4:00 PM ET (start of Boosted Weekend) \u00b7 FOAD Oct 30 v1.37.0 + Scourge Prime post \u00b7 Remaining Treats converted to Nova \u00b7 Costumes, paints, hats, VFX, Scourge crates available until close"
   },
   {
     "name": "Boosted Weekend",
-    "when": "Nov 7–8, 2026",
-    "windows": "Sat Nov 7 4:00 PM ET – Sun Nov 8 4:00 PM ET · FOAD Nov 6 · 2× Credits/Upgrade Chips/Pickaxe Level · Active playtime timer spawns currency crates every 60 min (Event Pass 3× + 30 min) · Treat Shop closed at start · No new iconic/named units"
+    "when": "Nov 7\u20138, 2026",
+    "windows": "Sat Nov 7 4:00 PM ET \u2013 Sun Nov 8 4:00 PM ET \u00b7 FOAD Nov 6 \u00b7 2\u00d7 Credits/Upgrade Chips/Pickaxe Level \u00b7 Active playtime timer spawns currency crates every 60 min (Event Pass 3\u00d7 + 30 min) \u00b7 Treat Shop closed at start \u00b7 No new iconic/named units"
   },
   {
     "name": "Mega Crate Mini (Thu Nov 12)",
     "when": "Nov 12, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 30 schedule · After GONK-O-WEEN · Kyber BPs, Stellar replaced Galactic"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 30 schedule \u00b7 After GONK-O-WEEN \u00b7 Kyber BPs, Stellar replaced Galactic"
   },
   {
     "name": "Scourge Prime Boss Fight (final return)",
-    "when": "Nov 14–15, 2026",
-    "windows": "Sat Nov 14 4:00 PM ET – Sun Nov 15 4:00 PM ET · FOAD Nov 9 · Final weekend return · Defeat to claim as Iconic / set at Protocol station for Hive Mind · 2× Pickaxe/Credits/Upgrade Chips · FOAD Nov 14 live confirmation · Gone for good after"
+    "when": "Nov 14\u201315, 2026",
+    "windows": "Sat Nov 14 4:00 PM ET \u2013 Sun Nov 15 4:00 PM ET \u00b7 FOAD Nov 9 \u00b7 Final weekend return \u00b7 Defeat to claim as Iconic / set at Protocol station for Hive Mind \u00b7 2\u00d7 Pickaxe/Credits/Upgrade Chips \u00b7 FOAD Nov 14 live confirmation \u00b7 Gone for good after"
   },
   {
     "name": "Mega Crate Mini (Thu Nov 19)",
     "when": "Nov 19, 2026",
-    "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 30 schedule · After GONK-O-WEEN · Kyber BPs, Stellar replaced Galactic"
+    "windows": "Morning 10AM\u20131PM ET + Evening 8\u201311PM ET \u00b7 FOAD Sep 30 schedule \u00b7 After GONK-O-WEEN \u00b7 Kyber BPs, Stellar replaced Galactic"
   },
   {
     "name": "Life Day Event",
-    "when": "Nov 21–22, 2026",
-    "windows": "Sat Nov 21 4:00 PM ET – Sun Nov 22 4:00 PM ET · FOAD Nov 19 + v1.40.0 Nov 20 · Life Orbs / Tree of Life · Hat/Aura/Base Paint/Crafting Boost Token/Nova · 2× Chips/Credits/Pickaxe · FOAD Nov 22 reply: Rerun next weekend"
+    "when": "Nov 21\u201322, 2026",
+    "windows": "Sat Nov 21 4:00 PM ET \u2013 Sun Nov 22 4:00 PM ET \u00b7 FOAD Nov 19 + v1.40.0 Nov 20 \u00b7 Life Orbs / Tree of Life \u00b7 Hat/Aura/Base Paint/Crafting Boost Token/Nova \u00b7 2\u00d7 Chips/Credits/Pickaxe \u00b7 FOAD Nov 22 reply: Rerun next weekend"
   }
 ];
 let FOAD_EVENTS = [
-  {
-    "name": "Mega Crate Mini Event (morning)",
-    "start": "2026-11-26T10:00:00-05:00",
-    "end": "2026-11-26T13:00:00-05:00",
-    "rewards": [
-      "Kyber blueprints",
-      "Nova Crystals",
-      "Chopper mega crate loot"
-    ],
-    "bonuses": [
-      "2× upgrade chips"
-    ],
-    "how": "Next weekly Thursday morning · 10AM–1PM ET · FOAD Sep 30, confirmed Oct 2 · Kyber BPs spawn, Stellar replaced Galactic · After GONK-O-WEEN"
-  },
-  {
-    "name": "Mega Crate Mini Event (evening)",
-    "start": "2026-11-26T20:00:00-05:00",
-    "end": "2026-11-26T23:00:00-05:00",
-    "rewards": [
-      "Kyber blueprints",
-      "Nova Crystals",
-      "Chopper mega crate loot"
-    ],
-    "bonuses": [
-      "2× upgrade chips"
-    ],
-    "how": "Next weekly Thursday evening · 8PM–11PM ET · FOAD Sep 30, confirmed Oct 2 · Kyber BPs spawn, Stellar replaced Galactic · After GONK-O-WEEN"
-  },
-  {
-    "name": "Life Day Event (2nd weekend)",
-    "start": "2026-11-28T16:00:00-05:00",
-    "end": "2026-11-29T16:00:00-05:00",
-    "rewards": [
-      "Life Day Hat",
-      "Life Day Aura",
-      "Life Day Base Paint",
-      "Crafting Boost Token",
-      "Nova Crystals",
-      "Life Orbs / Tree of Life conveyor boost"
-    ],
-    "bonuses": [
-      "2× Upgrade Chips",
-      "2× Credits",
-      "2× Pickaxe Level"
-    ],
-    "how": "FOAD Nov 19: Sat Nov 28 (24 hours) starting 4 PM ET · Same as first weekend · Find Life Orbs, charge them, bring back to start Lighting Ceremony"
-  },
   {
     "name": "Mega Crate Mini Event (morning)",
     "start": "2026-12-03T10:00:00-05:00",
@@ -3838,9 +3807,9 @@ let FOAD_EVENTS = [
       "Chopper mega crate loot"
     ],
     "bonuses": [
-      "2× upgrade chips"
+      "2\u00d7 upgrade chips"
     ],
-    "how": "Next weekly Thursday morning · 10AM–1PM ET · FOAD Sep 30, confirmed Oct 2 · Kyber BPs spawn, Stellar replaced Galactic · After GONK-O-WEEN"
+    "how": "Next weekly Thursday morning \u00b7 10AM\u20131PM ET \u00b7 FOAD Sep 30, confirmed Oct 2 \u00b7 Kyber BPs spawn, Stellar replaced Galactic \u00b7 After GONK-O-WEEN"
   },
   {
     "name": "Mega Crate Mini Event (evening)",
@@ -3852,9 +3821,9 @@ let FOAD_EVENTS = [
       "Chopper mega crate loot"
     ],
     "bonuses": [
-      "2× upgrade chips"
+      "2\u00d7 upgrade chips"
     ],
-    "how": "Next weekly Thursday evening · 8PM–11PM ET · FOAD Sep 30, confirmed Oct 2 · Kyber BPs spawn, Stellar replaced Galactic · After GONK-O-WEEN"
+    "how": "Next weekly Thursday evening \u00b7 8PM\u201311PM ET \u00b7 FOAD Sep 30, confirmed Oct 2 \u00b7 Kyber BPs spawn, Stellar replaced Galactic \u00b7 After GONK-O-WEEN"
   }
 ];
 const EVENTS = FOAD_EVENTS;
