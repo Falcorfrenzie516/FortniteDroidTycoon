@@ -634,7 +634,7 @@
   .Legendary{color:var(--legendary)} .Mythic{color:var(--mythic)} .Iconic{color:var(--iconic)} .Fusion{color:var(--fusion)}
   .vars { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-top:10px; }
   .chk { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:8px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); background:#100d22; border:1px solid var(--line); border-radius:12px; font-family:Orbitron,sans-serif; padding:7px 2px; min-height:44px; }
-  .mini-pic { width:36px; height:36px; object-fit:contain; border-radius:6px; background:#0b0818; pointer-events:none; display:block; }
+  .mini-pic { width:36px; height:36px; border-radius:6px; background:#0b0818 center/contain no-repeat; pointer-events:none; display:block; }
   .chk.on { color:var(--green); background:var(--green-bg); border-color:rgba(61,214,140,.4); }
   .chk input { accent-color:var(--green); width:15px; height:15px; }
   .fl-pill { display:flex; align-items:center; gap:6px; background:#100d22; border:1px solid var(--line); border-radius:14px; padding:8px 10px; font-size:10px; color:var(--muted); white-space:nowrap; flex:none; font-family:Orbitron,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
@@ -770,7 +770,7 @@
 <div id="modal" class="modal hidden"></div>
 <div id="alarmToast"></div>
 <script>
-// v2026-12-03-1731 cache-bust
+// v2026-12-03-1733 cache-bust
 const SHORT = {Basic:"DEF",Gold:"GLD",Diamond:"DIA",Rainbow:"RBW",Beskar:"BSK",Galactic:"GLC",Stellar:"STL",Kyber:"KYB","Kyber Green":"GRN","Kyber Blue":"BLU","Kyber Purple":"PRP","Kyber Yellow":"YEL",Scourge:"SCG"};
 const VARIANTS = ["Basic","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"];
 const UPGRADE_VARIANTS = VARIANTS.filter(v => v!=="Basic");
@@ -2604,7 +2604,7 @@ const VAR_IMG = {Basic:"DEFAULT",Gold:"GOLD",Diamond:"DIAMOND",Rainbow:"RAINBOW"
 function miniTile(name,rar,variant){
   const v = VAR_IMG[variant] || "DEFAULT";
   const src = picFile(name,rar,v);
-  return `<img class="mini-pic" src="${src}" alt="" onerror="this.src='img/DROIDS/UNKNOWN.png'">`;
+  return `<span class="mini-pic" style="background-image:url('${src}')"></span>`;
 }
 const VNAME = {Basic:"Default",Gold:"Gold",Diamond:"Diamond",Rainbow:"Rainbow",Beskar:"Beskar",Galactic:"Galactic",Stellar:"Stellar",Kyber:"Kyber","Kyber Green":"Green","Kyber Blue":"Blue","Kyber Purple":"Purple","Kyber Yellow":"Yellow"};
 function vName(v){ return VNAME[v] || v; }
