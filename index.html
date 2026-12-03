@@ -2999,7 +2999,12 @@ function renderFusionCard(name,rar,typ,ings,hideDone){
     const on = fuseHas(name,v);
     html += `<label class="chk ${on?"on":""} ${vTheme(v)}"><input type="checkbox" ${on?"checked":""} onchange="toggleFuseKyber('${esc(name)}','${v}',this.checked)">${SHORT[v]}</label>`;
   });
-  html += `</div></div></details>`;
+  html += `</div>`;
+  if (tab==="scourge") {
+    const sc = fuseHas(name, SCOURGE);
+    html += `<div class="vars" style="margin-top:6px"><label class="chk ${sc?"on":""}" style="border-color:#7f1d1d;color:#fecaca"><input type="checkbox" ${sc?"checked":""} onchange="toggleScourge('${esc(name)}',true)">SCOURGE</label><span class="meta" style="margin-left:8px;font-size:10px">Hive Mind · counts as any variant</span></div>`;
+  }
+  html += `</div></details>`;
   return html;
 }
 
@@ -3186,13 +3191,27 @@ function render(){
         return false;
       });
       if (!rows.length) return;
-      html += `<div class="rarity-h ${r}">${r}</div><div class="mini-grid">`;
-      rows.forEach(x => {
-        const on = x.kind==="f" ? fuseHas(x.name, SCOURGE) : has(x.name, SCOURGE);
-        html += `<button class="mini-tile scourge-tile ${on?"done":""}" onclick="toggleScourge('${esc(x.name)}',${x.kind==="f"})">${picWrap(x.name,x.type,r)}<span class="mini-name">${x.name}</span><span class="mini-meta">${on?"Scourge":"Tap to mark"}</span></button>`;
-        shown++;
-      });
-      html += `</div>`;
+      html += `<div class="rarity-h ${r}">${r}</div>`;
+      const regular = rows.filter(x => x.kind!=="f");
+      const fusions = rows.filter(x => x.kind==="f");
+      if (regular.length){
+        html += `<div class="mini-grid">`;
+        regular.forEach(x => {
+          const on = has(x.name, SCOURGE);
+          html += `<button class="mini-tile scourge-tile ${on?"done":""}" onclick="toggleScourge('${esc(x.name)}',false)">${picWrap(x.name,x.type,r)}<span class="mini-name">${x.name}</span><span class="mini-meta">${on?"Scourge":"Tap to mark"}</span></button>`;
+          shown++;
+        });
+        html += `</div>`;
+      }
+      if (fusions.length){
+        html += `<div class="grid" style="margin-top:8px">`;
+        fusions.forEach(x => {
+          html += renderFusionCard(x.name, x.rarity, x.type, x.ings||[], false);
+          shown++;
+        });
+        html += `</div>`;
+      }
+      html += ``;
     });
     if (!shown) html += `<div class="empty">No droids match the filter.</div>`;
   }
