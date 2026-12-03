@@ -2303,6 +2303,8 @@ function toggle(n,v){
   state.d[dKey(n,v)] = on;
   if (KYBER_COLORS.includes(v) && on) state.d[dKey(n,"Kyber")] = true;
   if (v==="Kyber" && !on) KYBER_COLORS.forEach(c => { state.d[dKey(n,c)] = false; });
+  const keys = VARIANTS.concat(KYBER_COLORS);
+  if (keys.every(k => has(n,k))) delete openD[n];
   save(); render();
 }
 function toggleScourge(name, isFusion){
@@ -2319,6 +2321,7 @@ function completeAll(n){
   const keys = VARIANTS.concat(KYBER_COLORS);
   const allOn = keys.every(v => has(n,v));
   keys.forEach(v => { state.d[dKey(n,v)] = !allOn; });
+  if (!allOn) delete openD[n];
   save(); render();
 }
 function runBulk(){
@@ -2391,6 +2394,7 @@ function rebirthNeeds(key){
 }
 function toggleRebirth(key,on){
   state.rb[key] = !!on;
+  if (on) delete openR[key];
   save(); render();
 }
 function rbNeedKey(rb, name){ return "c"+srbCycle+"r"+rb+"|"+name; }
@@ -2403,6 +2407,7 @@ function completeRebirthList(list,on){
   (list||[]).forEach(rb => {
     const key = "c"+srbCycle+"r"+rb;
     state.rb[key] = !!on;
+    if (on) delete openR[key];
   });
   save(); render();
 }
@@ -3810,9 +3815,9 @@ let FOAD_EVENTS = [
       "Chopper mega crate loot"
     ],
     "bonuses": [
-      "2\u00d7 upgrade chips"
+      "2× upgrade chips"
     ],
-    "how": "Next weekly Thursday morning \u00b7 10AM\u20131PM ET \u00b7 FOAD Sep 30, confirmed Oct 2 \u00b7 Kyber BPs spawn, Stellar replaced Galactic \u00b7 After GONK-O-WEEN"
+    "how": "Next weekly Thursday morning · 10AM–1PM ET · FOAD Sep 30, confirmed Oct 2 · Kyber BPs spawn, Stellar replaced Galactic · After GONK-O-WEEN"
   },
   {
     "name": "Mega Crate Mini Event (evening)",
@@ -3824,9 +3829,37 @@ let FOAD_EVENTS = [
       "Chopper mega crate loot"
     ],
     "bonuses": [
-      "2\u00d7 upgrade chips"
+      "2× upgrade chips"
     ],
-    "how": "Next weekly Thursday evening \u00b7 8PM\u201311PM ET \u00b7 FOAD Sep 30, confirmed Oct 2 \u00b7 Kyber BPs spawn, Stellar replaced Galactic \u00b7 After GONK-O-WEEN"
+    "how": "Next weekly Thursday evening · 8PM–11PM ET · FOAD Sep 30, confirmed Oct 2 · Kyber BPs spawn, Stellar replaced Galactic · After GONK-O-WEEN"
+  },
+  {
+    "name": "Mega Crate Mini Event (morning)",
+    "start": "2026-12-10T10:00:00-05:00",
+    "end": "2026-12-10T13:00:00-05:00",
+    "rewards": [
+      "Kyber blueprints",
+      "Nova Crystals",
+      "Chopper mega crate loot"
+    ],
+    "bonuses": [
+      "2× upgrade chips"
+    ],
+    "how": "Next weekly Thursday morning · 10AM–1PM ET · FOAD Sep 30, confirmed Oct 2 · Kyber BPs spawn, Stellar replaced Galactic · After GONK-O-WEEN"
+  },
+  {
+    "name": "Mega Crate Mini Event (evening)",
+    "start": "2026-12-10T20:00:00-05:00",
+    "end": "2026-12-10T23:00:00-05:00",
+    "rewards": [
+      "Kyber blueprints",
+      "Nova Crystals",
+      "Chopper mega crate loot"
+    ],
+    "bonuses": [
+      "2× upgrade chips"
+    ],
+    "how": "Next weekly Thursday evening · 8PM–11PM ET · FOAD Sep 30, confirmed Oct 2 · Kyber BPs spawn, Stellar replaced Galactic · After GONK-O-WEEN"
   }
 ];
 const EVENTS = FOAD_EVENTS;
