@@ -2934,6 +2934,12 @@ function renderFusionTracker(){
 
   if (!nPick){
     html += `<div class="empty">Check up to 10 variants above. Each one gets a 3-part recipe card here.</div>`;
+    const completed = FUSIONS.filter(([n]) => fuseDone(n));
+    if (completed.length){
+      html += `<div class="rarity-h" style="margin-top:16px">Completed · ${completed.length}</div><div class="mini-grid">`;
+      completed.forEach(([n,r,ty]) => { html += renderMiniTile(n,ty,r,"f"); });
+      html += `</div>`;
+    }
     return html;
   }
   html += `<div class="fuse-boards">`;
@@ -2958,6 +2964,12 @@ function renderFusionTracker(){
     html += `</div></section>`;
   });
   html += `</div>`;
+  const completed = FUSIONS.filter(([n]) => fuseDone(n));
+  if (completed.length){
+    html += `<div class="rarity-h" style="margin-top:16px">Completed · ${completed.length}</div><div class="mini-grid">`;
+    completed.forEach(([n,r,ty]) => { html += renderMiniTile(n,ty,r,"f"); });
+    html += `</div>`;
+  }
   return html;
 }
 function renderFusionCard(name,rar,typ,ings,hideDone){
