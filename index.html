@@ -2711,12 +2711,12 @@ const IMG_ALIAS = {
   "DJ R-3X":"DJ_R-3X",
   "SRV-0":"SRV-O"
 };
-function picFile(name, rar){
-  const file = (IMG_ALIAS[name] || assetName(name)) + ".png";
-  if (!rar) return "img/" + file;                 // fallback
-  const r = String(rar).toUpperCase();
-  if (r === "ICONIC") return "img/ICONIC/" + file;
-  return "img/DEFAULT/" + r + "/" + file;
+function picFile(name, rar, variant){
+  const slug = (IMG_ALIAS[name] || assetName(name));
+  const r = String(rar||"COMMON").toUpperCase();
+  if (r === "ICONIC") return `img/DROIDS/ICONIC/${slug}.png`;
+  const v = String(variant||"DEFAULT").toUpperCase().replace(/\s+/g,"_");
+  return `img/DROIDS/${r}/${slug}/${slug}_${v}.png`;
 }
 function picWrap(name,typ,rar){
   return `<div class="pic"><img alt="${name}" src="${picFile(name,rar)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">${portrait(name,typ)}</div>`;
@@ -3839,6 +3839,14 @@ let FOAD_HISTORY = [
   }
 ];
 let FOAD_EVENTS = [
+  {
+    "name": "Winter Event",
+    "start": "2026-12-04T16:00:00-05:00",
+    "end": "2026-12-06T16:00:00-05:00",
+    "rewards": [],
+    "bonuses": [],
+    "how": "FOAD Dec 2/3: THE WINTER EVENT STARTS A DAY EARLY · kicks off Fri Dec 4 4PM ET (1PM PT) to make up for upcoming downtime and runs a full extra day · More info coming soon · Community extracts note B2EMO Iconic (not FOAD-official)"
+  },
   {
     "name": "Mega Crate Mini Event (morning)",
     "start": "2026-12-03T10:00:00-05:00",
