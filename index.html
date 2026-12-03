@@ -2598,6 +2598,7 @@ function setRbSetting(field, value){
 }
 
 function hash(s){ let h=0; for(let i=0;i<s.length;i++) h=s.charCodeAt(i)+((h<<5)-h); return Math.abs(h); }
+const SHORT = {Basic:"DEF",Gold:"GLD",Diamond:"DIA",Rainbow:"RBW",Beskar:"BSK",Galactic:"GLC",Stellar:"STL",Kyber:"KYB","Kyber Green":"GRN","Kyber Blue":"BLU","Kyber Purple":"PRP","Kyber Yellow":"YEL",Scourge:"SCG"};
 const VAR_IMG = {Basic:"DEFAULT",Gold:"GOLD",Diamond:"DIAMOND",Rainbow:"RAINBOW",Beskar:"BESKAR",Galactic:"GALAXY",Stellar:"STELLAR",Kyber:"KYBER","Kyber Green":"KYBER_GREEN","Kyber Blue":"KYBER_BLUE","Kyber Purple":"KYBER_PURPLE","Kyber Yellow":"KYBER_YELLOW",Scourge:"DEFAULT"};
 function miniTile(name,rar,variant){
   const v = VAR_IMG[variant] || "DEFAULT";
