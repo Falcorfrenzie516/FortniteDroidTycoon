@@ -3207,7 +3207,7 @@ function render(){
           html += `<div class="top">${picWrap(x.name,"Fusion",r)}<div class="grow"><div class="name">${x.name.toUpperCase()}</div><div class="meta">Scourge recipe</div></div><label class="chk ${on?"on":""}" style="border-color:#7f1d1d;color:#fecaca"><input type="checkbox" ${on?"checked":""} onchange="toggleScourge('${esc(x.name)}',true)">SCOURGE</label></div>`;
           html += `<div class="ings" style="margin-top:8px">`;
           ings.forEach(ing => {
-            html += `<div class="chk" style="border-color:#7f1d1d">${picWrap(ing,classOf(ing)||"",rarityOf(ing)||"")}<span>${ing}</span></div>`;
+            html += `<div class="chk" style="border-color:#7f1d1d">${picWrap(ing,classOf(ing)||"",rarityOf(ing)||"")}<span>Scourge ${ing}</span></div>`;
           });
           html += `</div></div>`;
           shown++;
