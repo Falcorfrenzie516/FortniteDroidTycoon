@@ -2999,12 +2999,7 @@ function renderFusionCard(name,rar,typ,ings,hideDone){
     const on = fuseHas(name,v);
     html += `<label class="chk ${on?"on":""} ${vTheme(v)}"><input type="checkbox" ${on?"checked":""} onchange="toggleFuseKyber('${esc(name)}','${v}',this.checked)">${SHORT[v]}</label>`;
   });
-  html += `</div>`;
-  if (tab==="scourge") {
-    const sc = fuseHas(name, SCOURGE);
-    html += `<div class="vars" style="margin-top:6px"><label class="chk ${sc?"on":""}" style="border-color:#7f1d1d;color:#fecaca"><input type="checkbox" ${sc?"checked":""} onchange="toggleScourge('${esc(name)}',true)">SCOURGE</label><span class="meta" style="margin-left:8px;font-size:10px">Hive Mind · counts as any variant</span></div>`;
-  }
-  html += `</div></details>`;
+  html += `</div></div></details>`;
   return html;
 }
 
@@ -3206,7 +3201,15 @@ function render(){
       if (fusions.length){
         html += `<div class="grid" style="margin-top:8px">`;
         fusions.forEach(x => {
-          html += renderFusionCard(x.name, x.rarity, x.type, x.ings||[], false);
+          const on = fuseHas(x.name, SCOURGE);
+          const ings = x.ings || [];
+          html += `<div class="card" style="border-color:#7f1d1d;background:rgba(127,29,29,.08)">`;
+          html += `<div class="top">${picWrap(x.name,"Fusion",r)}<div class="grow"><div class="name">${x.name.toUpperCase()}</div><div class="meta">Scourge recipe</div></div><label class="chk ${on?"on":""}" style="border-color:#7f1d1d;color:#fecaca"><input type="checkbox" ${on?"checked":""} onchange="toggleScourge('${esc(x.name)}',true)">SCOURGE</label></div>`;
+          html += `<div class="ings" style="margin-top:8px">`;
+          ings.forEach(ing => {
+            html += `<div class="chk" style="border-color:#7f1d1d">${picWrap(ing,classOf(ing)||"",rarityOf(ing)||"")}<span>${ing}</span></div>`;
+          });
+          html += `</div></div>`;
           shown++;
         });
         html += `</div>`;
