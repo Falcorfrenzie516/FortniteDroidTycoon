@@ -707,7 +707,7 @@
   <details class="dash">
     <summary>Title · belts · stats · <span id="saveLabel">Main</span> · v0926j · <a id="epicStatus" class="epic-pill unknown" href="https://status.epicgames.com" target="_blank" rel="noopener" onclick="event.stopPropagation()">Epic · …</a></summary>
     <div class="dash-body">
-  <img class="brand" src="img/pocket-droidex.jpg" alt="Pocket Droid Tycoon Companion" onerror="this.style.display='none';document.querySelector('h1').classList.add('show')" />
+  <img class="brand" src="img/DROIDS/UNKNOWN.png" alt="Pocket Droid Tycoon Companion" onerror="this.style.display='none';document.querySelector('h1').classList.add('show')" />
   <div class="sub">Profile: <span id="saveLabel2">Main</span></div>
   <div class="belts">
     <div class="belt kyb" id="beltKyb"><b>--</b><span>Kyber</span></div>
@@ -770,12 +770,30 @@
 <div id="modal" class="modal hidden"></div>
 <div id="alarmToast"></div>
 <script>
-// v2026-12-03-1733 cache-bust
-const SHORT = {Basic:"DEF",Gold:"GLD",Diamond:"DIA",Rainbow:"RBW",Beskar:"BSK",Galactic:"GLC",Stellar:"STL",Kyber:"KYB","Kyber Green":"GRN","Kyber Blue":"BLU","Kyber Purple":"PRP","Kyber Yellow":"YEL",Scourge:"SCG"};
-const VARIANTS = ["Basic","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"];
+// v2026-12-03-1742 cache-bust
+const VARIANT_META = {
+  Basic:        {short:"DEF", img:"DEFAULT", tier:0, name:"Default"},
+  Gold:         {short:"GLD", img:"GOLD", tier:1, name:"Gold"},
+  Diamond:      {short:"DIA", img:"DIAMOND", tier:2, name:"Diamond"},
+  Rainbow:      {short:"RBW", img:"RAINBOW", tier:3, name:"Rainbow"},
+  Beskar:       {short:"BSK", img:"BESKAR", tier:4, name:"Beskar"},
+  Galactic:     {short:"GLC", img:"GALAXY", tier:5, name:"Galactic"},
+  Stellar:      {short:"STL", img:"STELLAR", tier:6, name:"Stellar"},
+  Kyber:        {short:"KYB", img:"KYBER", tier:7, name:"Kyber"},
+  "Kyber Green":{short:"GRN", img:"KYBER_GREEN", tier:7, name:"Green", kyber:true},
+  "Kyber Blue": {short:"BLU", img:"KYBER_BLUE", tier:7, name:"Blue", kyber:true},
+  "Kyber Purple":{short:"PRP", img:"KYBER_PURPLE", tier:7, name:"Purple", kyber:true},
+  "Kyber Yellow":{short:"YEL", img:"KYBER_YELLOW", tier:7, name:"Yellow", kyber:true},
+  Scourge:      {short:"SCG", img:"DEFAULT", tier:8, name:"Scourge"}
+};
+const VARIANTS = Object.keys(VARIANT_META).filter(k => !VARIANT_META[k].kyber && k!=="Scourge");
+const KYBER_COLORS = Object.keys(VARIANT_META).filter(k => VARIANT_META[k].kyber);
+const SHORT = Object.fromEntries(Object.entries(VARIANT_META).map(([k,v]) => [k, v.short]));
+const TIER_I = Object.fromEntries(Object.entries(VARIANT_META).map(([k,v]) => [k, v.tier]));
+const VAR_IMG = Object.fromEntries(Object.entries(VARIANT_META).map(([k,v]) => [k, v.img]));
+const VNAME = Object.fromEntries(Object.entries(VARIANT_META).map(([k,v]) => [k, v.name]));
 const UPGRADE_VARIANTS = VARIANTS.filter(v => v!=="Basic");
-const KYBER_COLORS = ["Kyber Green","Kyber Blue","Kyber Purple","Kyber Yellow"];
-const SCOURGE = "Scourge"; // special variant; tracked separately, counts as any tier for rebirths
+const SCOURGE = "Scourge";
 let DROIDS = [
   ["Mouse","Worker","Common"],["Pit","Worker","Common"],["Gonk","Worker","Common"],
   ["KT","Worker","Epic"],["MPH","Worker","Epic"],["JO9-4MN","Worker","Legendary"],["ECG","Astromech","Mythic"],
@@ -981,7 +999,6 @@ const COSMETICS = [
 
 const CREDITS = ["10K","150K","975K","2.95M","5.35M","9.85M","14.5M","36M","89M","220M","550M","1.36B","3.40B","8.45B","21B","52B","130B","325B","810B","2T","3T","4.5T","6T","9T","13.5T","21T","32T","45T","68T","100T","150T","230T","345T","520T","778T","1.19Qa","2.5Qa","4.5Qa","8Qa","15Qa"];
 const NOVA = {12:11,13:16,14:22,15:29,16:37,17:46,18:56,19:67,20:79,21:92,22:106,23:121,24:137,25:154,26:172,27:191,28:211,29:232,30:254,31:277,32:301,33:326,34:352,35:379,36:407,37:436,38:466,39:497,40:529};
-const TIER_I = {Basic:0,Gold:1,Diamond:2,Rainbow:3,Beskar:4,Galactic:5,Stellar:6,Kyber:7,Scourge:8};
 const CYCLES = {
   1:[
     [["CB","Basic"],["Pit","Basic"],["DRK-1 Probe","Basic"]],
@@ -2600,13 +2617,11 @@ function setRbSetting(field, value){
 }
 
 function hash(s){ let h=0; for(let i=0;i<s.length;i++) h=s.charCodeAt(i)+((h<<5)-h); return Math.abs(h); }
-const VAR_IMG = {Basic:"DEFAULT",Gold:"GOLD",Diamond:"DIAMOND",Rainbow:"RAINBOW",Beskar:"BESKAR",Galactic:"GALAXY",Stellar:"STELLAR",Kyber:"KYBER","Kyber Green":"KYBER_GREEN","Kyber Blue":"KYBER_BLUE","Kyber Purple":"KYBER_PURPLE","Kyber Yellow":"KYBER_YELLOW",Scourge:"DEFAULT"};
 function miniTile(name,rar,variant){
   const v = VAR_IMG[variant] || "DEFAULT";
   const src = picFile(name,rar,v);
   return `<span class="mini-pic" style="background-image:url('${src}')"></span>`;
 }
-const VNAME = {Basic:"Default",Gold:"Gold",Diamond:"Diamond",Rainbow:"Rainbow",Beskar:"Beskar",Galactic:"Galactic",Stellar:"Stellar",Kyber:"Kyber","Kyber Green":"Green","Kyber Blue":"Blue","Kyber Purple":"Purple","Kyber Yellow":"Yellow"};
 function vName(v){ return VNAME[v] || v; }
 function vTheme(v){
   if (v==="Basic") return "v-def";
@@ -2706,9 +2721,6 @@ function showCard(name, typ, extra){
   return true;
 }
 
-function slug(name){
-  return name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-}
 function assetName(name){
   return name.toUpperCase().replace(/\s+/g,"_");
 }
