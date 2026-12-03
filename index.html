@@ -2754,12 +2754,7 @@ function renderDroidCard(name,typ,rar,hideDone){
   const fl = has(name,"Flawless");
   const allOn = tiers===keys.length;
   let html = `<details class="card drop ${tiers===VARIANTS.length?"done":""} ${rarTheme(rar)}" ${opened} ontoggle="openD['${esc(name)}']=this.open"><summary><i class="fill" style="width:${(tiers/keys.length*100).toFixed(1)}%"></i><div class="top" style="flex:1">${picWrap(name,typ,rar)}<div class="grow"><div class="name">${name.toUpperCase()}${rarityMark(rar)}</div><div class="meta">${typ.toUpperCase()} · ${tiers}/${keys.length}</div></div><div class="pills"><label class="fl-pill ${fl?"on":""}" onclick="event.stopPropagation()"><input type="checkbox" ${fl?"checked":""} onchange="toggle('${esc(name)}','Flawless')">Flawless</label><label class="fl-pill ${allOn?"on":""}" onclick="event.stopPropagation()"><input type="checkbox" ${allOn?"checked":""} onchange="completeAll('${esc(name)}')">Complete All</label></div></div><span class="chev">▸</span></summary><div class="drop-body"><div class="vars">`;
-  VARIANTS.forEach(v => {
-    const on = has(name,v);
-    html += `<label class="chk ${on?"on":""} ${vTheme(v)}">${miniTile(name,rar,v)}<input type="checkbox" ${on?"checked":""} onchange="toggle('${esc(name)}','${v}')"><span>${SHORT[v]}</span></label>`;
-  });
-  html += `</div><div class="kyber-colors">`;
-  KYBER_COLORS.forEach(v => {
+  keys.forEach(v => {
     const on = has(name,v);
     html += `<label class="chk ${on?"on":""} ${vTheme(v)}">${miniTile(name,rar,v)}<input type="checkbox" ${on?"checked":""} onchange="toggle('${esc(name)}','${v}')"><span>${SHORT[v]}</span></label>`;
   });
@@ -3045,19 +3040,12 @@ function openCardPop(kind,name){
 function closeCardPop(){ openPop=null; render(); }
 function miniVarChecks(name,kind){
   const rar = kind==="f" ? (FUSIONS.find(x=>x[0]===name)||[])[1] : (DROIDS.find(x=>x[0]===name)||[])[2] || "Common";
+  const all = VARIANTS.concat(KYBER_COLORS);
   let html = `<div class="vars">`;
-  VARIANTS.forEach(v => {
+  all.forEach(v => {
     const on = kind==="f" ? fuseHas(name,v) : has(name,v);
     const fn = kind==="f"
-      ? `toggleFusionVariant('${esc(name)}','${v}',this.checked)`
-      : `toggle('${esc(name)}','${v}')`;
-    html += `<label class="chk ${on?"on":""} ${vTheme(v)}" onclick="event.stopPropagation()">${miniTile(name,rar,v)}<input type="checkbox" ${on?"checked":""} onchange="${fn}"><span>${SHORT[v]}</span></label>`;
-  });
-  html += `</div><div class="kyber-colors">`;
-  KYBER_COLORS.forEach(v => {
-    const on = kind==="f" ? fuseHas(name,v) : has(name,v);
-    const fn = kind==="f"
-      ? `toggleFuseKyber('${esc(name)}','${v}',this.checked)`
+      ? (KYBER_COLORS.includes(v) ? `toggleFuseKyber('${esc(name)}','${v}',this.checked)` : `toggleFusionVariant('${esc(name)}','${v}',this.checked)`)
       : `toggle('${esc(name)}','${v}')`;
     html += `<label class="chk ${on?"on":""} ${vTheme(v)}" onclick="event.stopPropagation()">${miniTile(name,rar,v)}<input type="checkbox" ${on?"checked":""} onchange="${fn}"><span>${SHORT[v]}</span></label>`;
   });
