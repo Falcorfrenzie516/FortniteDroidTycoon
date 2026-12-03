@@ -634,6 +634,7 @@
   .Legendary{color:var(--legendary)} .Mythic{color:var(--mythic)} .Iconic{color:var(--iconic)} .Fusion{color:var(--fusion)}
   .vars { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-top:10px; }
   .chk { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:8px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); background:#100d22; border:1px solid var(--line); border-radius:12px; font-family:Orbitron,sans-serif; padding:7px 2px; min-height:44px; }
+  .mini-pic { width:28px; height:28px; object-fit:contain; border-radius:4px; background:#0b0818; pointer-events:none; }
   .chk.on { color:var(--green); background:var(--green-bg); border-color:rgba(61,214,140,.4); }
   .chk input { accent-color:var(--green); width:15px; height:15px; }
   .fl-pill { display:flex; align-items:center; gap:6px; background:#100d22; border:1px solid var(--line); border-radius:14px; padding:8px 10px; font-size:10px; color:var(--muted); white-space:nowrap; flex:none; font-family:Orbitron,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
@@ -2597,7 +2598,12 @@ function setRbSetting(field, value){
 }
 
 function hash(s){ let h=0; for(let i=0;i<s.length;i++) h=s.charCodeAt(i)+((h<<5)-h); return Math.abs(h); }
-const SHORT = {Basic:"DEF",Gold:"GLD",Diamond:"DIA",Rainbow:"RBW",Beskar:"BSK",Galactic:"GLC",Stellar:"STL",Kyber:"KYB","Kyber Green":"GRN","Kyber Blue":"BLU","Kyber Purple":"PRP","Kyber Yellow":"YEL",Scourge:"SCG"};
+const VAR_IMG = {Basic:"DEFAULT",Gold:"GOLD",Diamond:"DIAMOND",Rainbow:"RAINBOW",Beskar:"BESKAR",Galactic:"GALAXY",Stellar:"STELLAR",Kyber:"KYBER","Kyber Green":"KYBER_GREEN","Kyber Blue":"KYBER_BLUE","Kyber Purple":"KYBER_PURPLE","Kyber Yellow":"KYBER_YELLOW",Scourge:"DEFAULT"};
+function miniTile(name,rar,variant){
+  const v = VAR_IMG[variant] || "DEFAULT";
+  const src = picFile(name,rar,v);
+  return `<img class="mini-pic" src="${src}" alt="" onerror="this.src='img/DROIDS/UNKNOWN.png'">`;
+}
 const VNAME = {Basic:"Default",Gold:"Gold",Diamond:"Diamond",Rainbow:"Rainbow",Beskar:"Beskar",Galactic:"Galactic",Stellar:"Stellar",Kyber:"Kyber","Kyber Green":"Green","Kyber Blue":"Blue","Kyber Purple":"Purple","Kyber Yellow":"Yellow"};
 function vName(v){ return VNAME[v] || v; }
 function vTheme(v){
@@ -2736,18 +2742,18 @@ function renderDroidCard(name,typ,rar,hideDone){
   let html = `<details class="card drop ${tiers===VARIANTS.length?"done":""} ${rarTheme(rar)}" ${opened} ontoggle="openD['${esc(name)}']=this.open"><summary><i class="fill" style="width:${(tiers/keys.length*100).toFixed(1)}%"></i><div class="top" style="flex:1">${picWrap(name,typ,rar)}<div class="grow"><div class="name">${name.toUpperCase()}${rarityMark(rar)}</div><div class="meta">${typ.toUpperCase()} · ${tiers}/${keys.length}</div></div><div class="pills"><label class="fl-pill ${fl?"on":""}" onclick="event.stopPropagation()"><input type="checkbox" ${fl?"checked":""} onchange="toggle('${esc(name)}','Flawless')">Flawless</label><label class="fl-pill ${allOn?"on":""}" onclick="event.stopPropagation()"><input type="checkbox" ${allOn?"checked":""} onchange="completeAll('${esc(name)}')">Complete All</label></div></div><span class="chev">▸</span></summary><div class="drop-body"><div class="vars">`;
   VARIANTS.forEach(v => {
     const on = has(name,v);
-    html += `<label class="chk ${on?"on":""} ${vTheme(v)}"><input type="checkbox" ${on?"checked":""} onchange="toggle('${esc(name)}','${v}')">${SHORT[v]}</label>`;
+    html += `<label class="chk ${on?"on":""} ${vTheme(v)}">${miniTile(name,rar,v)}<input type="checkbox" ${on?"checked":""} onchange="toggle('${esc(name)}','${v}')"><span>${SHORT[v]}</span></label>`;
   });
   html += `</div><div class="kyber-colors">`;
   KYBER_COLORS.forEach(v => {
     const on = has(name,v);
-    html += `<label class="chk ${on?"on":""} ${vTheme(v)}"><input type="checkbox" ${on?"checked":""} onchange="toggle('${esc(name)}','${v}')">${SHORT[v]}</label>`;
+    html += `<label class="chk ${on?"on":""} ${vTheme(v)}">${miniTile(name,rar,v)}<input type="checkbox" ${on?"checked":""} onchange="toggle('${esc(name)}','${v}')"><span>${SHORT[v]}</span></label>`;
   });
   html += `</div>`;
   // Scourge checkbox (non-Iconic only)
   if (rar !== "Iconic") {
     const sc = has(name, SCOURGE);
-    html += `<div class="vars" style="margin-top:6px"><label class="chk ${sc?"on":""}" style="border-color:#7f1d1d;color:#fecaca"><input type="checkbox" ${sc?"checked":""} onchange="toggle('${esc(name)}','${SCOURGE}')">SCOURGE</label><span class="meta" style="margin-left:8px;font-size:10px">Hive Mind · counts as any variant for rebirths</span></div>`;
+    html += `<div class="vars" style="margin-top:6px"><label class="chk ${sc?"on":""}" style="border-color:#7f1d1d;color:#fecaca">${miniTile(name,rar,SCOURGE)}<input type="checkbox" ${sc?"checked":""} onchange="toggle('${esc(name)}','${SCOURGE}')"><span>SCOURGE</span></label><span class="meta" style="margin-left:8px;font-size:10px">Hive Mind · counts as any variant for rebirths</span></div>`;
   }
   html += `</div></details>`;
   return html;
@@ -2989,7 +2995,7 @@ function renderFusionCard(name,rar,typ,ings,hideDone){
     const ready = got.every(Boolean) && !own;
     const have = got.filter(Boolean).length;
     const vopen = openV[name+"|"+v] ? "open" : "";
-    html += `<details class="tier ${vTheme(v)}" ${vopen} ontoggle="openV['${esc(name)}|${v}']=this.open"><summary><label class="chk ${own?"on":""}" style="background:transparent;border:0;padding:0;min-height:0;flex-direction:row;text-transform:none" onclick="event.stopPropagation()"><input type="checkbox" ${own?"checked":""} onchange="toggleFusionVariant('${esc(name)}','${v}',this.checked)"></label><span>${vName(v)}</span><span style="color:var(--muted);font-weight:600;letter-spacing:0;text-transform:none">${have}/${ings.length}</span>${ready?'<span class="ready" style="margin:0">READY</span>':''}${own?'<span style="color:var(--green);font-size:10px">OWNED</span>':''}<span class="chev">▸</span></summary><div class="ings">`;
+    html += `<details class="tier ${vTheme(v)}" ${vopen} ontoggle="openV['${esc(name)}|${v}']=this.open"><summary>${miniTile(name,rar,v)}<label class="chk ${own?"on":""}" style="background:transparent;border:0;padding:0;min-height:0;flex-direction:row;text-transform:none" onclick="event.stopPropagation()"><input type="checkbox" ${own?"checked":""} onchange="toggleFusionVariant('${esc(name)}','${v}',this.checked)"></label><span>${vName(v)}</span><span style="color:var(--muted);font-weight:600;letter-spacing:0;text-transform:none">${have}/${ings.length}</span>${ready?'<span class="ready" style="margin:0">READY</span>':''}${own?'<span style="color:var(--green);font-size:10px">OWNED</span>':''}<span class="chev">▸</span></summary><div class="ings">`;
     ings.forEach((ing,i) => {
       const on = got[i];
       html += `<label class="chk ${on?"on":""} ${vTheme(v)}"><input type="checkbox" ${on?"checked":""} onchange="toggleFusionIng('${esc(name)}','${v}',${i},'${esc(ing)}',this.checked)">${vName(v).toUpperCase()} ${ing.toUpperCase()}</label>`;
@@ -2999,7 +3005,7 @@ function renderFusionCard(name,rar,typ,ings,hideDone){
   html += `<div class="kyber-colors">`;
   KYBER_COLORS.forEach(v => {
     const on = fuseHas(name,v);
-    html += `<label class="chk ${on?"on":""} ${vTheme(v)}"><input type="checkbox" ${on?"checked":""} onchange="toggleFuseKyber('${esc(name)}','${v}',this.checked)">${SHORT[v]}</label>`;
+    html += `<label class="chk ${on?"on":""} ${vTheme(v)}">${miniTile(name,rar,v)}<input type="checkbox" ${on?"checked":""} onchange="toggleFuseKyber('${esc(name)}','${v}',this.checked)"><span>${SHORT[v]}</span></label>`;
   });
   html += `</div></div></details>`;
   return html;
