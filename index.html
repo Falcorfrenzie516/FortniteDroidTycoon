@@ -3210,24 +3210,18 @@ function render(){
         });
         html += `</div>`;
       }
-      if (fusions.length){
-        html += `<div class="grid" style="margin-top:8px">`;
-        fusions.forEach(x => {
-          const on = fuseHas(x.name, SCOURGE);
-          const ings = x.ings || [];
-          html += `<div class="card" style="border-color:#7f1d1d;background:rgba(127,29,29,.08)">`;
-          html += `<div class="top">${picWrap(x.name,"Fusion",r)}<div class="grow"><div class="name">${x.name.toUpperCase()}</div><div class="meta">Scourge recipe</div></div><label class="chk ${on?"on":""}" style="border-color:#7f1d1d;color:#fecaca"><input type="checkbox" ${on?"checked":""} onchange="toggleScourge('${esc(x.name)}',true)">SCOURGE</label></div>`;
-          html += `<div class="ings" style="margin-top:8px">`;
-          ings.forEach(ing => {
-            html += `<div class="chk" style="border-color:#7f1d1d"><div class="pic-wrap" style="position:relative">${picWrap(ing,classOf(ing)||"",rarityOf(ing)||"")}<span style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:800;letter-spacing:.04em;background:rgba(127,29,29,.9);color:#fecaca;padding:1px 4px;border-radius:4px;pointer-events:none">SCOURGE</span></div><span>Scourge ${ing}</span></div>`;
-          });
-          html += `</div></div>`;
-          shown++;
-        });
-        html += `</div>`;
-      }
-      html += ``;
     });
+    // Mini fusion section — fusions only
+    const fuseRows = FUSIONS.filter(([n,rar,typ]) => showCard(n,typ,"fusion")).map(([n,rar,typ,ings]) => ({name:n,rar,type:typ,ings}));
+    if (fuseRows.length){
+      html += `<div class="rarity-h Fusion">Fusions</div><div class="mini-grid">`;
+      fuseRows.forEach(x => {
+        const on = fuseHas(x.name, SCOURGE);
+        html += `<button class="mini-tile scourge-tile ${on?"done":""}" onclick="toggleScourge('${esc(x.name)}',true)">${picWrap(x.name,"Fusion",x.rar)}<span class="mini-name">${x.name}</span><span class="mini-meta">${on?"Scourge":"Tap to mark"}</span></button>`;
+        shown++;
+      });
+      html += `</div>`;
+    }
     if (!shown) html += `<div class="empty">No droids match the filter.</div>`;
   }
   if (tab==="decks") {
