@@ -148,7 +148,7 @@
   .mini-tile.open-tile .mini-head .pic { width:48px; height:48px; margin:0; flex:none; }
   .mini-tile.open-tile .grow { flex:1; min-width:0; }
   .mini-tile.open-tile .mini-name { font-size:12px; letter-spacing:.04em; }
-  .mini-tile.open-tile .vars { grid-template-columns:repeat(7,minmax(36px,1fr)); margin-top:0; }
+  .mini-tile.open-tile .vars { margin-top:0; }
   .mini-tile.open-tile .chk { min-height:44px; padding:4px 2px; }
   .mini-tile.open-tile .pills { display:flex; flex-wrap:wrap; gap:4px; }
 
@@ -632,7 +632,8 @@
   .badge { font-size:9px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:5px 8px; border-radius:12px; border:1px solid currentColor; white-space:nowrap; font-family:Orbitron,sans-serif; }
   .Common{color:var(--common)} .Rare{color:var(--rare)} .Epic{color:var(--epic)}
   .Legendary{color:var(--legendary)} .Mythic{color:var(--mythic)} .Iconic{color:var(--iconic)} .Fusion{color:var(--fusion)}
-  .vars { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-top:10px; }
+  .vars { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin-top:10px; }
+  .vars .chk { flex:0 0 calc((100% - 30px) / 7); max-width:calc((100% - 30px) / 7); }
   .chk { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:8px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); background:#100d22; border:1px solid var(--line); border-radius:12px; font-family:Orbitron,sans-serif; padding:7px 2px; min-height:44px; }
   .mini-pic { width:36px; height:36px; border-radius:6px; background-color:#0b0818; background-size:contain; background-repeat:no-repeat; background-position:center; pointer-events:none; display:block; flex:none; }
   .chk.on { color:var(--green); background:var(--green-bg); border-color:rgba(61,214,140,.4); }
