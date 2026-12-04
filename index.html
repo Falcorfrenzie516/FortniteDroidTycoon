@@ -3211,13 +3211,18 @@ function render(){
         html += `</div>`;
       }
     });
-    // Mini fusion section — fusions only
+    // Fusion recipes — start expanded, collapsible
     const fuseRows = FUSIONS.filter(([n,rar,typ]) => showCard(n,typ,"fusion")).map(([n,rar,typ,ings]) => ({name:n,rar,type:typ,ings}));
     if (fuseRows.length){
-      html += `<div class="rarity-h Fusion">Fusions</div><div class="mini-grid">`;
+      html += `<div class="rarity-h Fusion">Fusions</div><div class="grid">`;
       fuseRows.forEach(x => {
         const on = fuseHas(x.name, SCOURGE);
-        html += `<button class="mini-tile scourge-tile ${on?"done":""}" onclick="toggleScourge('${esc(x.name)}',true)">${picWrap(x.name,"Fusion",x.rar)}<span class="mini-name">${x.name}</span><span class="mini-meta">${on?"Scourge":"Tap to mark"}</span></button>`;
+        const ings = x.ings || [];
+        html += `<details class="card drop" open style="border-color:#7f1d1d;background:rgba(127,29,29,.08)"><summary><div class="top" style="flex:1">${picWrap(x.name,"Fusion",x.rar)}<div class="grow"><div class="name">${x.name.toUpperCase()}</div><div class="meta">Scourge recipe</div></div><label class="chk ${on?"on":""}" style="border-color:#7f1d1d;color:#fecaca" onclick="event.stopPropagation()"><input type="checkbox" ${on?"checked":""} onchange="toggleScourge('${esc(x.name)}',true)">SCOURGE</label></div><span class="chev">▸</span></summary><div class="drop-body"><div class="ings">`;
+        ings.forEach(ing => {
+          html += `<div class="chk" style="border-color:#7f1d1d"><div class="pic-wrap" style="position:relative">${picWrap(ing,classOf(ing)||"",rarityOf(ing)||"")}<span style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:800;letter-spacing:.04em;background:rgba(127,29,29,.9);color:#fecaca;padding:1px 4px;border-radius:4px;pointer-events:none">SCOURGE</span></div><span>Scourge ${ing}</span></div>`;
+        });
+        html += `</div></div></details>`;
         shown++;
       });
       html += `</div>`;
