@@ -3198,17 +3198,15 @@ function render(){
         return false;
       });
       if (!rows.length) return;
-      html += `<div class="rarity-h ${r}">${r}</div>`;
       const regular = rows.filter(x => x.kind!=="f");
-      const fusions = rows.filter(x => x.kind==="f");
       if (regular.length){
-        html += `<div class="mini-grid">`;
+        html += `<details class="card drop" style="margin-bottom:8px"><summary><div class="rarity-h ${r}" style="margin:0">${r}</div><span class="chev">▸</span></summary><div class="drop-body"><div class="mini-grid">`;
         regular.forEach(x => {
           const on = has(x.name, SCOURGE);
           html += `<button class="mini-tile scourge-tile ${on?"done":""}" onclick="toggleScourge('${esc(x.name)}',false)">${picWrap(x.name,x.type,r)}<span class="mini-name">${x.name}</span><span class="mini-meta">${on?"Scourge":"Tap to mark"}</span></button>`;
           shown++;
         });
-        html += `</div>`;
+        html += `</div></div></details>`;
       }
     });
     // Fusion recipes — start expanded, collapsible
