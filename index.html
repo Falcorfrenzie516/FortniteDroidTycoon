@@ -3212,7 +3212,10 @@ function render(){
       }
     });
     // Fusion recipes — start expanded, collapsible
-    const fuseRows = FUSIONS.filter(([n,rar,typ]) => showCard(n,typ,"fusion")).map(([n,rar,typ,ings]) => ({name:n,rar,type:typ,ings}));
+    const rarOrder = ["Common","Rare","Epic","Legendary","Mythic"];
+    const fuseRows = FUSIONS.filter(([n,rar,typ]) => showCard(n,typ,"fusion"))
+      .map(([n,rar,typ,ings]) => ({name:n,rar,type:typ,ings}))
+      .sort((a,b) => rarOrder.indexOf(a.rar) - rarOrder.indexOf(b.rar));
     if (fuseRows.length){
       html += `<div class="rarity-h Fusion">Fusions</div><div class="grid">`;
       fuseRows.forEach(x => {
