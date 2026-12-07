@@ -3003,13 +3003,11 @@ function renderFusionTracker(){
   VARIANTS.forEach(v => { html += `<th class="${vTheme(v)}">${vName(v)}</th>`; });
   html += `</tr></thead><tbody>`;
   const rarOrder = ["Common","Rare","Epic","Legendary","Mythic"];
-  const sorted = FUSIONS.slice().sort((a,b) => {
-    const da = fuseDone(a[0]), db = fuseDone(b[0]);
-    if (da !== db) return da ? 1 : -1;
-    return rarOrder.indexOf(a[1]) - rarOrder.indexOf(b[1]);
-  });
-  sorted.forEach(([n,r,ty]) => {
-    html += `<tr class="${fuseDone(n)?"done":""}"><td>${picWrap(n,ty,r)}<span>${n}</span></td><td class="${r}">${r}</td>`;
+  const tableDone = n => VARIANTS.every(v => fuseHas(n,v));
+  const incomplete = FUSIONS.filter(([n]) => !tableDone(n)).sort((a,b) => rarOrder.indexOf(a[1]) - rarOrder.indexOf(b[1]));
+  const completed = FUSIONS.filter(([n]) => tableDone(n)).sort((a,b) => rarOrder.indexOf(a[1]) - rarOrder.indexOf(b[1]));
+  incomplete.forEach(([n,r,ty]) => {
+    html += `<tr><td>${picWrap(n,ty,r)}<span>${n}</span></td><td class="${r}">${r}</td>`;
     VARIANTS.forEach(v => {
       if (fuseHas(n,v)){
         html += `<td class="have-var">✓</td>`;
@@ -3023,14 +3021,11 @@ function renderFusionTracker(){
   });
   html += `</tbody></table></div></details>`;
 
+  const completedCards = completed.length ? `<div class="rarity-h" style="margin-top:16px">Completed · ${completed.length}</div><div class="mini-grid">${completed.map(([n,r,ty]) => renderMiniTile(n,ty,r,"f")).join("")}</div>` : "";
+
   if (!nPick){
     html += `<div class="empty">Check up to 10 variants above. Each one gets a 3-part recipe card here.</div>`;
-    const completed = FUSIONS.filter(([n]) => fuseDone(n));
-    if (completed.length){
-      html += `<div class="rarity-h" style="margin-top:16px">Completed · ${completed.length}</div><div class="mini-grid">`;
-      completed.forEach(([n,r,ty]) => { html += renderMiniTile(n,ty,r,"f"); });
-      html += `</div>`;
-    }
+    html += completedCards;
     return html;
   }
   html += `<div class="fuse-boards">`;
@@ -3055,12 +3050,7 @@ function renderFusionTracker(){
     html += `</div></section>`;
   });
   html += `</div>`;
-  const completed = FUSIONS.filter(([n]) => fuseDone(n));
-  if (completed.length){
-    html += `<div class="rarity-h" style="margin-top:16px">Completed · ${completed.length}</div><div class="mini-grid">`;
-    completed.forEach(([n,r,ty]) => { html += renderMiniTile(n,ty,r,"f"); });
-    html += `</div>`;
-  }
+  html += completedCards;
   return html;
 }
 function renderFusionCard(name,rar,typ,ings,hideDone){
