@@ -3002,9 +3002,14 @@ function renderFusionTracker(){
   html += `<div class="fuse-table-wrap"><table class="fuse-table"><thead><tr><th>Droid</th><th>Rarity</th>`;
   VARIANTS.forEach(v => { html += `<th class="${vTheme(v)}">${vName(v)}</th>`; });
   html += `</tr></thead><tbody>`;
-  FUSIONS.forEach(([n,r,ty]) => {
-    if (fuseDone(n)) return;
-    html += `<tr><td>${picWrap(n,ty,r)}<span>${n}</span></td><td class="${r}">${r}</td>`;
+  const rarOrder = ["Common","Rare","Epic","Legendary","Mythic"];
+  const sorted = FUSIONS.slice().sort((a,b) => {
+    const da = fuseDone(a[0]), db = fuseDone(b[0]);
+    if (da !== db) return da ? 1 : -1;
+    return rarOrder.indexOf(a[1]) - rarOrder.indexOf(b[1]);
+  });
+  sorted.forEach(([n,r,ty]) => {
+    html += `<tr class="${fuseDone(n)?"done":""}"><td>${picWrap(n,ty,r)}<span>${n}</span></td><td class="${r}">${r}</td>`;
     VARIANTS.forEach(v => {
       if (fuseHas(n,v)){
         html += `<td class="have-var">✓</td>`;
