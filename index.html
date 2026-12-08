@@ -836,16 +836,16 @@ let FUSIONS = [
   ["AXI-POD","Mythic","Astromech",["RIC","BDX Explorer","R7"]],
   ["SRV-0","Mythic","Battle",["RIC-1200","B1 Heavy","B1 Heavy"]],
   ["X-ONK","Mythic","Battle",["KX","KX","Gonk"]],
+  ["AX-L","Mythic","Battle",["IG","IG","MPH"]],
+  ["MO-TRO","Mythic","Astromech",["ECG","A-LT","A-LT"]],
+  ["SKM-MR","Mythic","Astromech",["Snow Mouse","A-LT","A-LT"]],
+  ["KL-NK","Mythic","Protocol",["RIC","PZ","PZ"]],
   ["LFT-3R","Common","Battle",["Gonk","Imperial Probe","Imperial Probe"]],
   ["ION Probe","Common","Worker",["Mouse","Mouse","ID10"]],
   ["Quad Sentry","Common","Astromech",["R5","R5","ID10"]],
   ["STRD-3","Epic","Worker",["MPH","Senate Hovercam","Senate Hovercam"]],
   ["BI-Bit","Epic","Astromech",["EGL","R9","R9"]],
-  ["TOR-Q","Legendary","Battle",["B2-RP","KT","KT"]],
-  ["AX-L","Mythic","Battle",["IG","IG","MPH"]],
-  ["MO-TRO","Mythic","Astromech",["ECG","A-LT","A-LT"]],
-  ["KL-NK","Mythic","Protocol",["RIC","PZ","PZ"]],
-  ["SKM-MR","Mythic","Astromech",["Snow Mouse","A-LT","A-LT"]]
+  ["TOR-Q","Legendary","Battle",["B2-RP","KT","KT"]]
 ];
 let RATE = {
   "Gonk":[4,8,16,32,48,96,128],"Mouse":[2,4,8,16,24,48,64],"Pit":[2,4,8,16,24,48,64],
@@ -957,7 +957,7 @@ const DROIDEX_ORDER = [
   "Proto-Roller","Mecha-Droid","Mono-WLKR","RO-TOR","FUS-3","JO9-4MN","PLNK","BB9","R7","QIK-BIT","HV-EE",
   "B2-RP","Cyclo-Grav","Opti-STRK","ORB-XL","TOR-Q","PZ",
   "Snow Mouse","RIC","Loadlifter","LEP","RIC-1200","RIV-3T","LUG-G","LOW-MO","DRFT-R","CYCLENS",
-  "MO-TRAK","TRI-TEK","AXI-POD","ECG","IG","KX","SRV-0","X-ONK","AX-L","MO-TRO","KL-NK","SKM-MR","TDA",
+  "MO-TRAK","TRI-TEK","AXI-POD","ECG","SKM-MR","IG","KX","SRV-0","X-ONK","AX-L","MO-TRO","KL-NK","TDA",
   "DJ R-3X","D-O","BB-8","CB-23","R2-D2","Chopper","Mister Bones","IG-11 Marshal","WG-22","C-3PO","Scourge Prime","B2EMO","B1 Mercenary"
 ];
 function catalogOf(n){
@@ -3707,6 +3707,11 @@ function nextEvery(stepMin){
 }
 let FOAD_HISTORY = [
   {
+    "name": "B2EMO Winter Event",
+    "when": "Dec 4–6, 2026",
+    "windows": "Fri Dec 4 4:00 PM ET – Sun Dec 6 4:00 PM ET · FOAD Dec 4 v1.42.0 + live posts · 48h · Repair 15 Fuel Generators · Claim B2EMO Iconic at Event Station · 2× Kyber/Credits/Upgrade Chips · Passive Mode · Winter Celebration · Returns Sat Dec 12 for 24h"
+  },
+  {
     "name": "Mega Crate Mini (Thu Dec 3)",
     "when": "Dec 3, 2026",
     "windows": "Morning 10AM–1PM ET + Evening 8–11PM ET · FOAD Sep 30 schedule · After GONK-O-WEEN · Kyber BPs, Stellar replaced Galactic"
@@ -3932,23 +3937,6 @@ let FOAD_EVENTS = [
     ],
     "bonuses": [],
     "how": "FOAD v1.42.0 Dec 4: 20 days of gifts · Log in each day, claim at Winter Station, throw on ground to open · STARTS Fri Dec 4 4PM ET · ENDS Sun Jan 3 4PM ET"
-  },
-  {
-    "name": "B2EMO Winter Event",
-    "start": "2026-12-04T16:00:00-05:00",
-    "end": "2026-12-06T16:00:00-05:00",
-    "rewards": [
-      "B2EMO Iconic Droid (claim at Event Station after repairing generators)",
-      "2 presents per completed generator zone"
-    ],
-    "bonuses": [
-      "2× Kyber",
-      "2× Credits",
-      "2× Upgrade Chips",
-      "Passive Mode (PvP disabled)",
-      "60s Winter Celebration with better Droid rarity when all generators running"
-    ],
-    "how": "FOAD Dec 4: THE B2EMO ICONIC DROID EVENT IS LIVE · Repair all 15 Fuel Generators across 5 zones (progress carries) · Claim B2EMO at his Event Station · LIVE NOW FOR 48 HOURS, ENDS SUN DEC 6 4PM ET · Returns Sat Dec 12 for 24h"
   },
   {
     "name": "B2EMO Winter Event (return)",
