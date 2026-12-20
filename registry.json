@@ -1,6 +1,6 @@
 {
-  "updated": "2026-09-17T08:39:00-04:00",
-  "source": "Companion registry · FOAD / wiki / X scans",
+  "updated": "2026-12-20",
+  "source": "index.html ICONICS + FOAD v1.42.0 / v1.43.0",
   "droids": [
     {
       "name": "Mouse",
@@ -559,6 +559,30 @@
       "type": "Worker",
       "event": "D-O Event",
       "how": "Log in during the 24-hour D-O window"
+    },
+    {
+      "name": "WG-22",
+      "type": "Battle",
+      "event": "Iconic Gonk Event",
+      "how": "Unlock via Gonk Army deliveries during Iconic Gonk Weekend (Oct 10-11 4PM ET). Perk: 2x Flawless Chance. Confirmed Battle type."
+    },
+    {
+      "name": "Scourge Prime",
+      "type": "Protocol",
+      "event": "Scourge Boss Fight",
+      "how": "Defeat Scourge Prime during the Scourge Boss Fight event. Place at a Protocol station for sectional Hive Mind boosts. Confirmed Iconic Protocol type."
+    },
+    {
+      "name": "B2EMO",
+      "type": "Worker",
+      "event": "B2EMO Winter Event",
+      "how": "Repair all 15 Fuel Generators across 5 zones during the B2EMO Winter Event. Claim at his Event Station. Confirmed Iconic Worker. Perk: 2\u00d7 Scrap Credits."
+    },
+    {
+      "name": "B1 Mercenary",
+      "type": "Battle",
+      "event": "Winter Advent Calendar",
+      "how": "Claim as the day 20 gift of the Winter Advent Calendar. Confirmed Iconic Battle. Companion perk: 2\u00d7 Cantina Quest rewards."
     }
   ]
 }
