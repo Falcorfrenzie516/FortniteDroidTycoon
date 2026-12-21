@@ -38,3 +38,17 @@ On iPhone Safari: open that URL → Share → **Add to Home Screen**.
 - Higher variants cover lower rebirth requirements.
 
 Not affiliated with Epic, Disney, or Lucasfilm.
+
+## Updating data
+
+Before pushing changes to `index.html`, `registry.json`, or images:
+
+1. Run `bash scripts/validate.sh`
+   - Confirms every Super Rebirth cycle has exactly 50 entries (catches missing commas)
+   - Confirms every iconic has a portrait in `img/DROIDS/ICONIC/`
+2. When adding a new iconic:
+   - Add it to the `ICONICS` array in `index.html`
+   - Add it to `registry.json` → `iconics`
+   - Add a portrait: `img/DROIDS/ICONIC/<NAME_UPPER_UNDERSCORED>.png`
+   - Add it to `DROIDEX_ORDER` if it should appear in the Droidex list
+3. The hardcoded lists in `index.html` are the primary source. `registry.json` is additive on refresh (it only adds names that aren't already known).
